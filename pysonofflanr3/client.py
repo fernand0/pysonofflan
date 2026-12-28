@@ -411,7 +411,7 @@ class SonoffLANModeClient:
         retries = Retry(
             total=retry_count,
             backoff_factor=0.5,
-            method_whitelist=["POST"],
+            #method_whitelist=["POST"],
             status_forcelist=None,
         )
 

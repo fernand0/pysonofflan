@@ -113,7 +113,10 @@ class SonoffDevice(object):
 
             if self.new_loop:
                 hotfix(self.loop)  # see Cltr-C hotfix earlier in routine
-                self.loop.run_until_complete(self.send_updated_params_task)
+                self.loop.run_until_complete(
+                        asyncio.wait_for(self.send_updated_params_task,
+                                         timeout=3)
+                        )
 
         except asyncio.CancelledError:
             self.logger.debug("SonoffDevice loop ended, returning")
